@@ -1,4 +1,5 @@
 # Diffusion-Based Restoration of Degraded Handwritten Line Images
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 This repository contains the research and implementation work for **Diffusion-Based Restoration of Degraded Handwritten Line Images**, published at the 2026 International Conference on Natural Language Processing and Computer Vision (ICNPCV).
 
