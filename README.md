@@ -1,9 +1,9 @@
 # Diffusion-Based Restoration of Degraded Handwritten Line Images
-[![GitHub license](https://img.shields.io/github/license/Shrusty/handwritten-line-image-restoration)](https://github.com/Shrusty/handwritten-line-image-restoration/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![IEEE Publication](https://img.shields.io/badge/Published-IEEE%20ICNPCV%202026-blue)](https://doi.org/10.1109/ICNPCV69434.2026.11708847)
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Datasets-yellow?logo=huggingface&logoColor=black)]https://huggingface.co/datasets/Teklia/IAM-line)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Datasets-yellow?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/Teklia/IAM-line)
 
 This repository contains the research and implementation work for **Diffusion-Based Restoration of Degraded Handwritten Line Images**, published at the 2026 International Conference on Natural Language Processing and Computer Vision (ICNPCV).
 
