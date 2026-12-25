@@ -137,3 +137,9 @@ The project uses the following image-quality metrics:
 The scripts and notebook are provided as research implementation materials. Paths, dependencies, pretrained weights, and checkpoint locations may need to be adjusted for the execution environment.
 
 The earlier experiments are exploratory implementations and should not be treated as exact reproductions of the final published model.
+
+## License
+
+The original source code in this repository is licensed under the MIT License.
+
+The research paper and its published materials are subject to IEEE copyright and publication terms. The IAM dataset is subject to its own licensing and usage conditions. Third-party libraries and resources retain their respective licenses.
