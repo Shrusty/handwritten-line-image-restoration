@@ -1,0 +1,28 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Model checkpoints
+*.pt
+*.pth
+
+# Backup archives
+*.zip
+
+# Dataset files
+data/*
+!data/README.md
+!data/.gitkeep

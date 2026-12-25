@@ -1,0 +1,15 @@
+torch
+torchvision
+diffusers
+datasets
+accelerate
+transformers
+numpy
+pandas
+opencv-python
+scikit-image
+lpips
+Pillow
+matplotlib
+pytorch-fid
+easyocr
