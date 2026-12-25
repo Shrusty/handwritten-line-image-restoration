@@ -1,4 +1,3 @@
-cat > /home/user08/train_large.py << 'PYEOF'
 import torch
 import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
@@ -122,4 +121,3 @@ for epoch in range(NUM_EPOCHS):
                    '/home/user08/large_checkpoints/unet_best.pt')
 
 print(f"Training complete! Best loss: {best_loss:.4f}")
-PYEOF

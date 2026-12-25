@@ -1,4 +1,3 @@
-python3 -c "
 import types, sys
 import torchvision.transforms.functional as F
 mod = types.ModuleType('torchvision.transforms.functional_tensor')
@@ -75,4 +74,3 @@ print(f'SSIM:  {np.mean(ssim_b):.4f} → {np.mean(ssim_a):.4f}')
 print(f'PSNR:  {np.mean(psnr_b):.2f} → {np.mean(psnr_a):.2f} dB')
 print(f'MSE:   {np.mean(mse_b):.2f} → {np.mean(mse_a):.2f}')
 print(f'LPIPS: {np.mean(lpips_b):.4f} → {np.mean(lpips_a):.4f}')
-"

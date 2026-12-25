@@ -1,4 +1,3 @@
-cat > /home/user08/final_comparison.py << 'PYEOF'
 import types, sys
 import torchvision.transforms.functional as F
 mod = types.ModuleType('torchvision.transforms.functional_tensor')
@@ -181,4 +180,3 @@ for name in methods:
     l = np.mean(results[name]['lpips'])
     c = np.mean(results[name]['cer'])
     print(f'{name:<20} {s:>7.4f} {p:>7.2f} {m:>9.2f} {l:>7.4f} {c:>7.4f}')
-PYEOF

@@ -1,4 +1,3 @@
-python3 -c "
 import torch
 import cv2
 import numpy as np
@@ -54,4 +53,3 @@ for i in range(20):
     ssim_s.append(s); psnr_s.append(p)
 
 print(f'Epoch 120 | SSIM={np.mean(ssim_s):.4f} PSNR={np.mean(psnr_s):.2f}')
-"

@@ -1,4 +1,3 @@
-cat > /home/user08/final_mild_eval.py << 'PYEOF'
 import torch
 import cv2
 import numpy as np
@@ -105,4 +104,3 @@ print(f'MSE:   {np.mean(mse_b):.2f} → {np.mean(mse_a):.2f}')
 print(f'LPIPS: {np.mean(lpips_b):.4f} → {np.mean(lpips_a):.4f}')
 print(f'CER:   {np.mean(cer_b):.4f} → {np.mean(cer_a):.4f}')
 print(f'CER improvement: {(np.mean(cer_b)-np.mean(cer_a))/np.mean(cer_b)*100:.1f}%')
-PYEOF

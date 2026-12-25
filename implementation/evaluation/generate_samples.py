@@ -1,4 +1,3 @@
-python3 -c "
 import torch
 import cv2
 import numpy as np
@@ -63,4 +62,3 @@ for i in range(5):
     plt.close()
     print(f'Sample {i+1} SSIM={s:.3f} PSNR={p:.2f}')
 print('Done!')
-"

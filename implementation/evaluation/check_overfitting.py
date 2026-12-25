@@ -1,4 +1,3 @@
-python3 -c "
 import torch
 import cv2
 import numpy as np
@@ -43,4 +42,3 @@ for split in ['train', 'test']:
         ssim_s.append(ssim(clean, restored, data_range=255))
         psnr_s.append(psnr(clean, restored, data_range=255))
     print(f'{split:5s} split | SSIM={np.mean(ssim_s):.4f} PSNR={np.mean(psnr_s):.2f}')
-"
