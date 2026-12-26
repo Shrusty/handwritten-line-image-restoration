@@ -30,15 +30,21 @@ The dataset contains handwritten text-line images from multiple writers and serv
 
 ### Dataset at a Glance
 
-\<table>   \<tr>     \<td align="center" width="50%">       \<h2>10,373\</h2>       \<sub>Total line images\</sub>     \</td>     \<td align="center" width="50%">       \<h2>657\</h2>       \<sub>Unique writers\</sub>     \</td>   \</tr>   \<tr>     \<td align="center">       \<h2>1,539\</h2>       \<sub>Pages\</sub>     \</td>     \<td align="center">       \<h2>512 × 64\</h2>       \<sub>Preprocessed image dimensions\</sub>     \</td>   \</tr> \</table>
+| **10,373** | **657** |
+|:---:|:---:|
+| Total line images across splits | Unique writers |
+
+| **1,539** | **512 × 64** |
+|:---:|:---:|
+| Pages | Preprocessed image dimensions |
 
 ### Dataset Split
 
-| Split      | Images | Distribution |
-| ---------- | -----: | -----------: |
-| Training   |  6,482 |        62.5% |
-| Validation |    976 |         9.4% |
-| Testing    |  2,915 |        28.1% |
+| Split | Images | Distribution |
+|---|---:|---:|
+| Training | 6,482 | 62.5% |
+| Validation | 976 | 9.4% |
+| Testing | 2,915 | 28.1% |
 
 **Split distribution**
 
@@ -50,9 +56,8 @@ Testing     ██████░░░░░░░░░░░░░░  28.1%
 
 > **Dataset access:** Dataset files are not redistributed in this repository. Refer to the [original dataset source](https://huggingface.co/datasets/Teklia/IAM-line) for access and usage conditions.
 
-## Methodology
 
-## Proposed Methodology
+##  Methodology
 
 The restoration workflow consists of three key stages:
 
