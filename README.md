@@ -24,106 +24,120 @@ The proposed Full-Line DDPM approach processes handwritten text-line images at t
 
 ## Dataset
 
-The project uses the **IAM Handwriting Database**, accessed through the Hugging Face dataset:
+The experiments use the **IAM Handwriting Database**, accessed through the [Teklia/IAM-line dataset on Hugging Face](https://huggingface.co/datasets/Teklia/IAM-line).
 
-[ Teklia/IAM-line ](https://huggingface.co/datasets/Teklia/IAM-line)
+The dataset contains handwritten text-line images from multiple writers and serves as the data source for training and evaluating the restoration models.
 
-Dataset details reported in the paper:
+### Dataset at a Glance
 
-- Training images: 6,482
-- Testing images: 2,915
-- Image dimensions: 512 × 64
-- Writers: 657
-- Pages: 1,539
+\<table>   \<tr>     \<td align="center" width="50%">       \<h2>10,373\</h2>       \<sub>Total line images\</sub>     \</td>     \<td align="center" width="50%">       \<h2>657\</h2>       \<sub>Unique writers\</sub>     \</td>   \</tr>   \<tr>     \<td align="center">       \<h2>1,539\</h2>       \<sub>Pages\</sub>     \</td>     \<td align="center">       \<h2>512 × 64\</h2>       \<sub>Preprocessed image dimensions\</sub>     \</td>   \</tr> \</table>
 
-The dataset is loaded programmatically using the Hugging Face `datasets` library. Dataset files are not included in this repository.
+### Dataset Split
+
+| Split      | Images | Distribution |
+| ---------- | -----: | -----------: |
+| Training   |  6,482 |        62.5% |
+| Validation |    976 |         9.4% |
+| Testing    |  2,915 |        28.1% |
+
+**Split distribution**
+
+```text
+Training    █████████████░░░░░░░  62.5%
+Validation  ██░░░░░░░░░░░░░░░░░░   9.4%
+Testing     ██████░░░░░░░░░░░░░░  28.1%
+```
+
+> **Dataset access:** Dataset files are not redistributed in this repository. Refer to the [original dataset source](https://huggingface.co/datasets/Teklia/IAM-line) for access and usage conditions.
 
 ## Methodology
 
-The published approach uses the following degradation pipeline:
+## Proposed Methodology
 
-1. Bicubic downsampling by a factor of 2.
-2. Addition of Gaussian noise (σ = 10).
-3. Gaussian blur using a 3 × 3 kernel.
+The restoration workflow consists of three key stages:
 
-A conditional diffusion model based on a U-Net architecture is used for restoration.
+### 1. Image Degradation
 
-**Published model configuration:**
-- Model: Full-Line Conditional DDPM
-- Architecture: U-Net
-- Parameters: Approximately 106.4 million
-- Training: 120 epochs, as reported in the paper
+![Image Degradation Pipeline](<published results/figures/architecture/newPipeline.png>)
+
+Clean handwritten line images are degraded using 2× bicubic downsampling, Gaussian noise (σ = 10), and 3 × 3 Gaussian blur.
+
+### 2. Diffusion-Based Restoration
+
+![Proposed Methodology](<published results/figures/architecture/proposed_methodology_diagram.png>)
+
+A conditional U-Net-based DDPM learns to reconstruct clean handwritten lines from degraded inputs.
+
+### 3. Full-Line Reconstruction
+
+Unlike patch-based approaches, the proposed model processes complete handwritten text lines, preserving their spatial and structural context.
+
+**Published model configuration:** Full-Line Conditional DDPM · U-Net · 106.4M parameters · 120 training epochs
 
 ## Published Results
 
-The following table reproduces the quantitative results reported in the published paper.
+The proposed Full-Line DDPM achieved the best performance across all four image-quality metrics.
 
-| Method | SSIM ↑ | PSNR ↑ | MSE ↓ | LPIPS ↓ |
-|---|---:|---:|---:|---:|
-| Degraded Input | 0.7061 | 19.87 | 718.14 | 0.4062 |
-| Real-ESRGAN | 0.8557 | 21.84 | 445.57 | 0.0986 |
-| Generic DDPM | 0.8207 | 21.96 | 451.02 | 0.2446 |
-| Fine-tuned DDPM | 0.7055 | 19.43 | 792.56 | 0.4354 |
-| Palette DDPM (Patches) | 0.5519 | 13.46 | 3067.82 | 0.2718 |
-| **Full-Line DDPM (Proposed)** | **0.9369** | **28.98** | **88.79** | **0.0239** |
+### Quantitative Comparison
+
+![Quantitative Metrics Comparison](<published results/figures/quantitative_results/Figure_5_Quantitative_Metrics_Comparison.png>)
+
+### Performance Summary
+
+| Metric | Full-Line DDPM |
+|---|---:|
+| SSIM ↑ | **0.9369** |
+| PSNR ↑ | **28.98 dB** |
+| MSE ↓ | **88.79** |
+| LPIPS ↓ | **0.0239** |
 
 ### OCR Evaluation
 
-Character Error Rate (CER) reported in the paper:
+<sub>Character Error Rate (lower is better)</sub>
 
-| Image Type | CER |
-|---|---:|
-| Clean Images | 0.5613 |
-| Degraded Images | 0.7542 |
-| Restored Images | 0.5592 |
+| Clean | Degraded | Restored |
+|---:|---:|---:|
+| 0.5613 | 0.7542 | **0.5592** |
 
-The paper reports a 25.9% improvement in CER after restoration compared with degraded images.
+**25.9% relative CER reduction** compared with degraded images.
+
+*Source: IEEE ICNPCV 2026 publication.*
 
 ## Repository Structure
 
 ```text
 handwritten-line-image-restoration/
 │
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
 ├── data/
-│   └── README.md
+│   ├── README.md
+│   └── .gitkeep
 │
 ├── implementation/
 │   ├── training/
+│   │
 │   ├── evaluation/
-│   ├── checkpoints/
+│   │
 │   ├── earlier_experiments/
-│   └── handwritten_restoration_inference.ipynb
+│   │
+│   ├── checkpoints/
+│   │   ├── fullline_unet_best.pt
+│   │   ├── mild_unet_best.pt
+│   │   └── gan_ddpm/
+│   │
+│   └── restoration_inference.ipynb
 │
-└── published-results/
-    ├── metrics.md
-    └── figures/
+├── published results/
+│   ├── metrics.md
+│   └── figures/
+│
+├── inspect_checkpoints.py
+├── requirements.txt
+├── LICENSE
+├── README.md
+├── .gitignore
+└── .gitattributes
 ```
-
-### Implementation
-
-The implementation directory contains:
-
-- Training scripts for the recovered mild-degradation pipeline.
-- Evaluation scripts for image restoration and model comparisons.
-- Earlier experimental implementations, including conditional DDPM, Palette DDPM, and GAN-assisted DDPM experiments.
-- A Kaggle inference notebook.
-- Model checkpoints retained separately.
-
 **Note:** The repository includes recovered implementation code and experimental scripts. Not every recovered script has been verified to reproduce the published paper results exactly. Experimental configurations and results are kept separate from the published findings.
-
-## Evaluation Metrics
-
-The project uses the following image-quality metrics:
-
-- **SSIM:** Structural Similarity Index Measure.
-- **PSNR:** Peak Signal-to-Noise Ratio.
-- **MSE:** Mean Squared Error.
-- **LPIPS:** Learned Perceptual Image Patch Similarity.
-- **CER:** Character Error Rate, for OCR-based evaluation.
 
 ## Technologies Used
 
@@ -136,12 +150,6 @@ The project uses the following image-quality metrics:
 - Scikit-image
 - LPIPS
 - EasyOCR
-
-## Reproducibility
-
-The scripts and notebook are provided as research implementation materials. Paths, dependencies, pretrained weights, and checkpoint locations may need to be adjusted for the execution environment.
-
-The earlier experiments are exploratory implementations and should not be treated as exact reproductions of the final published model.
 
 ## License
 
