@@ -63,7 +63,9 @@ The restoration workflow consists of three key stages:
 
 ### 1. Image Degradation
 
-![Image Degradation Pipeline](<published results/figures/architecture/newPipeline.png>)
+<p align="center">
+  <img src="published%20results/figures/architecture/newPipeline.png" width="65%" alt="Image Degradation Pipeline">
+</p>
 
 Clean handwritten line images are degraded using 2× bicubic downsampling, Gaussian noise (σ = 10), and 3 × 3 Gaussian blur.
 
