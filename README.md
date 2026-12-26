@@ -64,15 +64,13 @@ The restoration workflow consists of three key stages:
 ### 1. Image Degradation
 
 <p align="center">
-  <img src="published%20results/figures/architecture/newPipeline.png" width="35%" alt="Image Degradation Pipeline">
+  <img src="published%20results/figures/architecture/newPipeline.png" width="45%" alt="Image Degradation Pipeline">
 </p>
 
 Clean handwritten line images are degraded using 2× bicubic downsampling, Gaussian noise (σ = 10), and 3 × 3 Gaussian blur.
 
 ### 2. Diffusion-Based Restoration
-
 ![Proposed Methodology](<published results/figures/architecture/proposed_methodology_diagram.png>)
-
 A conditional U-Net-based DDPM learns to reconstruct clean handwritten lines from degraded inputs.
 
 ### 3. Full-Line Reconstruction
