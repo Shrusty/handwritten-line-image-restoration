@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this repository or its research, please cite the associated publication."
+title: "Diffusion-Based Restoration of Degraded Handwritten Line Images"
+authors:
+  - family-names: Raj
+    given-names: Shrusty
+    name-suffix: M
+  - family-names: M
+    given-names: Sumana
+  - family-names: Shruti
+    given-names: J R
+type: software
+license: MIT
+repository-code: "https://github.com/Shrusty/handwritten-line-image-restoration"
+identifiers:
+  - type: doi
+    value: "10.1109/ICNPCV69434.2026.11708847"
+preferred-citation:
+  type: conference-paper
+  title: "Diffusion-Based Restoration of Degraded Handwritten Line Images"
+  authors:
+    - family-names: Raj
+      given-names: Shrusty
+      name-suffix: M
+    - family-names: M
+      given-names: Sumana
+    - family-names: Shruti
+      given-names: J R
+  conference:
+    name: "2026 International Conference on Natural Language Processing and Computer Vision (ICNPCV)"
+    location: "Bangalore, India"
+    date-start: 2026-07-17
+    date-end: 2026-07-18
+  year: 2026
+  publisher: IEEE
+  doi: "10.1109/ICNPCV69434.2026.11708847"
+  url: "https://ieeexplore.ieee.org/document/11708847"
